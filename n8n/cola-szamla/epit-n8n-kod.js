@@ -11,7 +11,7 @@ const FEJ = '// Forrás: coca-cola_rendeles – Cola számla-ellenőrző (teszte
 
 // n8n: „Cola számla-ellenőrzés” workflow → „Összevetés és riport” node
 // (a régi, név alapú osszevetBevetelezes itt nem kell)
-const osszevetLib = resz('', '// Egy bolt számla-tételei (db-ban) vs. Wildom bevételezés tételei') + resz('const MAX_NAP');
+const osszevetLib = resz('', '// Egy bolt számla-tételei (db-ban) vs. Wildom bevételezés tételei') + resz('const MAX_NAP', '// ---- Visszaigazolás-összefoglaló e-mail');
 const osszevetes = FEJ + osszevetLib.replace(/^\/\/ Forrás[^\n]*\n/, '') + `
 const text = String($('PDF szöveg kinyerése').first().json.text || '');
 const config = $('Árak és üzletek (config) letöltése').first().json;
@@ -35,7 +35,18 @@ const sorok = parseVisszaigazolas($input.all().map(i => i.json));
 if (!sorok.length) throw new Error('Az Excelben nem találhatók visszaigazolás-sorok (Sold-to Party / Material oszlop).');
 return sorok.map(s => ({ json: { kulcs: s.rendeles + '|' + s.cikkszam, ...s, level_targy: targy } }));`;
 
+// n8n: „Cola visszaigazolás – tárolás” workflow → „Összefoglaló levél” node
+const osszefoglalo = '// Forrás: coca-cola_rendeles – Cola számla-ellenőrző (tesztelt kód)\n' + resz("const LOGISZTIKA = '32501595';", '// Számla ↔ visszaigazolás') +
+  resz('// ---- Visszaigazolás-összefoglaló e-mail') + `
+const config = $input.first().json;
+const sorok = $('Sorok egységesítése').all().map(i => i.json);
+let levelSzoveg = '';
+try { levelSzoveg = String($('Cola visszaigazolás levél').first().json.text || ''); } catch (e) { /* kézi feltöltésnél nincs levél */ }
+const l = keszitVisszaigazolasLevel(osszesitVisszaigazolas(sorok, config), levelSzoveg);
+return [{ json: { targy: l.targy, html: l.html } }];`;
+
 fs.mkdirSync(path.join(__dirname, 'dist'), { recursive: true });
+fs.writeFileSync(path.join(__dirname, 'dist/visszaigazolas-osszefoglalo-level.js'), osszefoglalo);
 fs.writeFileSync(path.join(__dirname, 'dist/osszevetes-es-riport.js'), osszevetes);
 fs.writeFileSync(path.join(__dirname, 'dist/visszaigazolas-sorok-egysegesitese.js'), visszaigazolasSorok);
-console.log('kész: dist/osszevetes-es-riport.js, dist/visszaigazolas-sorok-egysegesitese.js');
+console.log('kész: dist/osszevetes-es-riport.js, dist/visszaigazolas-sorok-egysegesitese.js, dist/visszaigazolas-osszefoglalo-level.js');

@@ -1,5 +1,6 @@
 {
   "_megjegyzes": "Karbantartható alapadatok a Wildom -> PizzaMe/Cola rendeles-generalashoz ES a visszaigazolas/szamla-ellenorzeshez (kozos adatforras mindket modulnak). Ha a Coca-Cola cikkszamot/arat valtoztat, vagy uzlet nyilik/zar/atnevezodik, ezt a fajlt kell szerkeszteni, nem a kodot. Az ar_ft mezo Ft/csomagolasi egyseg (zsugor vagy karton), a Modul 2 hasznalja a nettó osszeg szamitasahoz. A wildom_nev=null tetelek nincsenek a Wildom rendelesi listan, csak a Cola visszaigazolason/szamlan jelennek meg.",
+  "_ar_forras": "Az ar_ft = 'Coca-Cola árak' Google Sheet, 'COCA-COLA ÁRAK 20261013 új árak' lap, C oszlop (Kedvezményes nettó + NETA, 10%) darabár × csomag darabszáma. A D oszlop (22% visszatérítéssel) NEM kerül ide, mert az nem a számlán jön le. Frissítve: 2026-11-30. Ár nélkül / régi áron maradt (nincs soruk az árlistán): Cappy Barack, Sprite 0,5l, Fanta Narancs 0,5l, Logisztikai díj, Kinley Gyömbér 0,25l doboz, Cappy Eper.",
   "termek_parositas": [
     {
       "wildom_nev": "Coca-Cola",
@@ -8,7 +9,7 @@
       "cola_nev": "330 CAN X24 COCA COLA SLEEK HU",
       "megjelenitett_nev": "Coca-Cola 0,33l can",
       "megjegyzes": "Feltételezés: jelöletlen méret = 0,33l dobozos (Karton csomagolás)",
-      "ar_ft": 5110.2
+      "ar_ft": 5109.6
     },
     {
       "wildom_nev": "Coca-Cola Zero",
@@ -17,7 +18,7 @@
       "cola_nev": "330 CAN X24 COKE ZERO SLEEK HU",
       "megjelenitett_nev": "Coca-Cola Zero 0,33l can",
       "megjegyzes": "Feltételezés: jelöletlen méret = 0,33l dobozos",
-      "ar_ft": 5098.32
+      "ar_ft": 5097.6
     },
     {
       "wildom_nev": "Naturaqua Savas 0,5l",
@@ -26,7 +27,7 @@
       "cola_nev": "500 PET X12 NATURAQUA CARB TWIST HU",
       "megjelenitett_nev": "Naturaqua Savas 0,5l",
       "megjegyzes": "Savas = szénsavas (CARB)",
-      "ar_ft": 1482.52
+      "ar_ft": 1564.8
     },
     {
       "wildom_nev": "Naturaqua Mentes 0,5l",
@@ -35,7 +36,7 @@
       "cola_nev": "500 PET X24 NATURAQUA STILL TWIST HU",
       "megjelenitett_nev": "Naturaqua Mentes 0,5l (x24)",
       "megjegyzes": "Mentes = szénsavmentes (STILL)",
-      "ar_ft": 2965.03
+      "ar_ft": 3129.6
     },
     {
       "wildom_nev": "Fuzetea Barack 0,5l",
@@ -44,7 +45,7 @@
       "cola_nev": "500 PET X12 FUZE TEA BT PEACH ROSE NEW HU",
       "megjelenitett_nev": "Fuzetea Barack 0,5l",
       "megjegyzes": null,
-      "ar_ft": 3053.75
+      "ar_ft": 3195.6
     },
     {
       "wildom_nev": "Fuzetea Citrom 0,5l",
@@ -53,7 +54,7 @@
       "cola_nev": "500 PET X12 FUZETEA BT LEM LGR NEW HU",
       "megjelenitett_nev": "Fuzetea Citrom 0,5l",
       "megjegyzes": null,
-      "ar_ft": 3053.75
+      "ar_ft": 3195.6
     },
     {
       "wildom_nev": "Cappy Narancs",
@@ -62,7 +63,7 @@
       "cola_nev": "330 PET X12 CAPPY OR PULP JC 100 NEW HU",
       "megjelenitett_nev": "Cappy Narancs 0,33l",
       "megjegyzes": "OR = Orange/Narancs",
-      "ar_ft": 4451.04
+      "ar_ft": 4450.8
     },
     {
       "wildom_nev": "Cappy Alma",
@@ -71,7 +72,7 @@
       "cola_nev": "330 PET X12 CAPPY APPLE NEW BAHRHU",
       "megjelenitett_nev": "Cappy Alma 0,33l",
       "megjegyzes": null,
-      "ar_ft": 4079.5
+      "ar_ft": 4080.0
     },
     {
       "wildom_nev": "Kinley Gyömbér 0,5 L",
@@ -80,7 +81,7 @@
       "cola_nev": "Kinley Gyömbér 0,5l",
       "megjelenitett_nev": "Kinley Gyömbér 0,5l",
       "megjegyzes": "Közvetlen névegyezés",
-      "ar_ft": 3188.26
+      "ar_ft": 3416.4
     },
     {
       "wildom_nev": "Coca-Cola 1L",
@@ -89,7 +90,7 @@
       "cola_nev": "1.0 PET X12 COCA COLA HU",
       "megjelenitett_nev": "Coca-Cola 1,0l",
       "megjegyzes": null,
-      "ar_ft": 3779.79
+      "ar_ft": 3997.2
     },
     {
       "wildom_nev": "Coca-Cola Zero 1L",
@@ -98,7 +99,7 @@
       "cola_nev": "1.0 PET X12 COKE ZERO HU",
       "megjelenitett_nev": "Coca-Cola Zero 1,0l",
       "megjegyzes": null,
-      "ar_ft": 3761.79
+      "ar_ft": 3979.2
     },
     {
       "wildom_nev": "Coca-Cola 0,5L",
@@ -107,7 +108,7 @@
       "cola_nev": "500 PET X24 COCA COLA",
       "megjelenitett_nev": "Coca-Cola 0,5l (x24)",
       "megjegyzes": null,
-      "ar_ft": 6394.52
+      "ar_ft": 6849.6
     },
     {
       "wildom_nev": "Coca-Cola Zero 0,5L ",
@@ -116,7 +117,7 @@
       "cola_nev": "500 PET X12 COLA ZERO",
       "megjelenitett_nev": "Coca-Cola Zero 0,5l",
       "megjegyzes": null,
-      "ar_ft": 3188.26
+      "ar_ft": 3416.4
     },
     {
       "wildom_nev": "Coca-Cola Koffeinmentes Zero 0,33l",
@@ -125,7 +126,7 @@
       "cola_nev": "330 CAN X24 COKE ZERO CAFF FREE HU",
       "megjelenitett_nev": "Coca-Cola Zero Caff.Free 0,33l can",
       "megjegyzes": null,
-      "ar_ft": 5098.32
+      "ar_ft": 5097.6
     },
     {
       "wildom_nev": "Jack&Coke",
@@ -134,7 +135,7 @@
       "cola_nev": "330 PET X12 Jack & Coke",
       "megjelenitett_nev": "Jack & Coke 0,33l",
       "megjegyzes": "Közvetlen névegyezés",
-      "ar_ft": 9678.13
+      "ar_ft": 8710.8
     },
     {
       "wildom_nev": "Naturaqua Mentes 1,5l",
@@ -143,7 +144,7 @@
       "cola_nev": "1.5 PET X6 NAP STILL TWIST HU",
       "megjelenitett_nev": "Naturaqua Mentes 1,5l",
       "megjegyzes": "sablon Kiszerelés oszlopban 'MENTES' jelölve",
-      "ar_ft": 774.31
+      "ar_ft": 813.0
     },
     {
       "wildom_nev": "Naturaqua Savas 1,5l",
@@ -152,7 +153,7 @@
       "cola_nev": "1.5 PET X6 NAP CARB TWIST HU",
       "megjelenitett_nev": "Naturaqua Savas 1,5l",
       "megjegyzes": "sablon Kiszerelés oszlopban 'SAVAS' jelölve",
-      "ar_ft": 774.31
+      "ar_ft": 813.0
     },
     {
       "wildom_nev": "Cappy Ice Fruit Multivitamin 0,5L",
@@ -161,7 +162,7 @@
       "cola_nev": "500 PET X12 Cappy Ice Fruit Multivitamin 0,5l",
       "megjelenitett_nev": "Cappy Multivitamin 0,5l",
       "megjegyzes": "Közvetlen névegyezés. 2026-11-09-től az új cikkszám 279047 (Otto adta meg); korábban 279045 volt, egy régebbi sablonban 279044 is előfordult. Ha a sablonban/visszaigazolásban más szám szerepel, itt kell frissíteni.",
-      "ar_ft": 3320.87
+      "ar_ft": 3378.0
     },
     {
       "wildom_nev": "Kinley Pink 0,5l",
@@ -170,7 +171,7 @@
       "cola_nev": "Kinley Pink Aromatic Berry 0,5l",
       "megjelenitett_nev": "Kinley Pink Berry 0,5l",
       "megjegyzes": "Közvetlen névegyezés",
-      "ar_ft": 3188.26
+      "ar_ft": 3416.4
     },
     {
       "wildom_nev": null,
@@ -178,7 +179,7 @@
       "cikkszam": 2428702,
       "cola_nev": "Fuzetea Eper 0,5l",
       "megjelenitett_nev": "Fuzetea Eper 0,5l",
-      "ar_ft": 3062.75,
+      "ar_ft": 3195.6,
       "megjegyzes": "Nincs a Wildom rendelési listán (Modul 1), csak a Cola visszaigazolás/számla tartalmazza. Ha a Wildomban is megjelenik, vedd fel ide a wildom_nev-et is."
     },
     {
@@ -232,8 +233,8 @@
       "cikkszam": 2262507,
       "cola_nev": "500 PET X12 FUZE ZERO CITROM",
       "megjelenitett_nev": "Fuze Tea Zero Citrom 0,5l",
-      "ar_ft": null,
-      "megjegyzes": "A PizzaMe_megrendelő sablon 20260728-as lapján szerepel. Egységár még hiányzik (Otto pótolja) — addig a ② Visszaigazolás fül 'nincs rögzített egységár' figyelmeztetést ad rá."
+      "ar_ft": 3195.6,
+      "megjegyzes": "A PizzaMe_megrendelő sablon 20260728-as lapján szerepel. Ár: a 2026-10-13-i árlista 'Fuzetea Zerok' sora."
     },
     {
       "wildom_nev": null,
@@ -241,8 +242,8 @@
       "cikkszam": 1986716,
       "cola_nev": "500 PET X12 FUZE ZERO ŐSZIBARACK-RÓZSA",
       "megjelenitett_nev": "Fuze Tea Zero Őszibarack-Rózsa 0,5l",
-      "ar_ft": null,
-      "megjegyzes": "A PizzaMe_megrendelő sablon 20260728-as lapján szerepel. Egységár még hiányzik (Otto pótolja) — addig a ② Visszaigazolás fül 'nincs rögzített egységár' figyelmeztetést ad rá."
+      "ar_ft": 3195.6,
+      "megjegyzes": "A PizzaMe_megrendelő sablon 20260728-as lapján szerepel. Ár: a 2026-10-13-i árlista 'Fuzetea Zerok' sora."
     },
     {
       "wildom_nev": null,

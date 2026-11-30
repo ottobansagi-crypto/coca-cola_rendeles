@@ -1,6 +1,6 @@
 {
   "_megjegyzes": "Karbantartható alapadatok a Wildom -> PizzaMe/Cola rendeles-generalashoz ES a visszaigazolas/szamla-ellenorzeshez (kozos adatforras mindket modulnak). Ha a Coca-Cola cikkszamot/arat valtoztat, vagy uzlet nyilik/zar/atnevezodik, ezt a fajlt kell szerkeszteni, nem a kodot. Az ar_ft mezo Ft/csomagolasi egyseg (zsugor vagy karton), a Modul 2 hasznalja a nettó osszeg szamitasahoz. A wildom_nev=null tetelek nincsenek a Wildom rendelesi listan, csak a Cola visszaigazolason/szamlan jelennek meg.",
-  "_ar_forras": "Az ar_ft = 'Coca-Cola árak' Google Sheet, 'COCA-COLA ÁRAK 20261013 új árak' lap, C oszlop (Kedvezményes nettó + NETA, 10%) darabár × csomag darabszáma. A D oszlop (22% visszatérítéssel) NEM kerül ide, mert az nem a számlán jön le. Frissítve: 2026-11-30. Kivétel: Cappy Ice Fruit Multivitamin (279047) a számla szerinti áron (3468,17), mert az árlista ára erre elavult. Ár nélkül / régi áron maradt (nincs soruk az árlistán): Cappy Barack, Sprite 0,5l, Fanta Narancs 0,5l, Logisztikai díj, Kinley Gyömbér 0,25l doboz, Cappy Eper.",
+  "_ar_forras": "Az ar_ft = 'Coca-Cola árak' Google Sheet, 'COCA-COLA ÁRAK 20261013 új árak' lap, C oszlop (Kedvezményes nettó + NETA, 10%) darabár × csomag darabszáma. A D oszlop (22% visszatérítéssel) NEM kerül ide, mert az nem a számlán jön le. Frissítve: 2026-11-30. Cappy Ice Fruit Multivitamin (279047): 3468,17 – a számla szerinti pontos ár, megegyezik a 2026-11-30-án javított C oszloppal (289,0). Ár nélkül / régi áron maradt (nincs soruk az árlistán): Cappy Barack, Sprite 0,5l, Fanta Narancs 0,5l, Logisztikai díj, Kinley Gyömbér 0,25l doboz, Cappy Eper.",
   "termek_parositas": [
     {
       "wildom_nev": "Coca-Cola",
@@ -161,7 +161,7 @@
       "cikkszam": 279047,
       "cola_nev": "500 PET X12 Cappy Ice Fruit Multivitamin 0,5l",
       "megjelenitett_nev": "Cappy Multivitamin 0,5l",
-      "megjegyzes": "Közvetlen névegyezés. 2026-11-09-től az új cikkszám 279047 (Otto adta meg); korábban 279045 volt, egy régebbi sablonban 279044 is előfordult. Ha a sablonban/visszaigazolásban más szám szerepel, itt kell frissíteni. Ár: a 2026.11.27-i számla szerinti 3468,17 Ft/zsugor (289,01 Ft/db) – Otto döntése (2026-11-30), az árlista C oszlopa (281,5 Ft/db) erre a termékre elavult.",
+      "megjegyzes": "Közvetlen névegyezés. 2026-11-09-től az új cikkszám 279047 (Otto adta meg); korábban 279045 volt, egy régebbi sablonban 279044 is előfordult. Ha a sablonban/visszaigazolásban más szám szerepel, itt kell frissíteni. Ár: 3468,17 Ft/zsugor (289,01 Ft/db, NETA 11,5 Ft/db) – a 2026.11.27-i számla szerint. Az árlista C oszlopában a képlet tévesen a Kinley sor NETA-jára (4 Ft) hivatkozott, ezért mutatott 281,5-öt; Otto 2026-11-30-án javította, azóta 289,0.",
       "ar_ft": 3468.17
     },
     {

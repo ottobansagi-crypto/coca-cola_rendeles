@@ -29,6 +29,7 @@ a Wildom bevételezésekkel, a Cola visszaigazolással és a `config/parositas.j
 - `epit-n8n-kod.js` – ebből állítja elő az n8n Code node-ok kódját a `dist/` mappába.
 - `dist/osszevetes-es-riport.js` → n8n: „Cola számla-ellenőrzés” / **Összevetés és riport** node.
 - `dist/visszaigazolas-sorok-egysegesitese.js` → n8n: „Cola visszaigazolás – tárolás” / **Sorok egységesítése** node.
+- `dist/visszaigazolas-osszefoglalo-level.js` → n8n: „Cola visszaigazolás – tárolás” / **Összefoglaló levél** node (a visszaigazolás megérkezésekor e-mail: mit nem igazolt vissza a Cola).
 
 **Módosítás menete:** `colaSzamla.js` javítása → tesztek → `node n8n/cola-szamla/epit-n8n-kod.js` → a `dist/` fájl tartalmát bemásolni az n8n megfelelő node-jába.
 

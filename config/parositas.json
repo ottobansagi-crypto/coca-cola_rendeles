@@ -1,6 +1,6 @@
 {
   "_megjegyzes": "Karbantartható alapadatok a Wildom -> PizzaMe/Cola rendeles-generalashoz ES a visszaigazolas/szamla-ellenorzeshez (kozos adatforras mindket modulnak). Ha a Coca-Cola cikkszamot/arat valtoztat, vagy uzlet nyilik/zar/atnevezodik, ezt a fajlt kell szerkeszteni, nem a kodot. Az ar_ft mezo Ft/csomagolasi egyseg (zsugor vagy karton), a Modul 2 hasznalja a nettó osszeg szamitasahoz. A wildom_nev=null tetelek nincsenek a Wildom rendelesi listan, csak a Cola visszaigazolason/szamlan jelennek meg.",
-  "_ar_forras": "Az ar_ft = 'Coca-Cola árak' Google Sheet, 'COCA-COLA ÁRAK 20261013 új árak' lap, C oszlop (Kedvezményes nettó + NETA, 10%) darabár × csomag darabszáma. A D oszlop (22% visszatérítéssel) NEM kerül ide, mert az nem a számlán jön le. Frissítve: 2026-11-30. Cappy Ice Fruit Multivitamin (279047): 3468,17 – a számla szerinti pontos ár, megegyezik a 2026-11-30-án javított C oszloppal (289,0). Ár nélkül / régi áron maradt (nincs soruk az árlistán): Cappy Barack, Sprite 0,5l, Fanta Narancs 0,5l, Logisztikai díj, Kinley Gyömbér 0,25l doboz, Cappy Eper.",
+  "_ar_forras": "Az ar_ft = 'Coca-Cola árak' Google Sheet, 'COCA-COLA ÁRAK 20261013 új árak' lap, C oszlop (Kedvezményes nettó + NETA, 10%) darabár × csomag darabszáma. A D oszlop (22% visszatérítéssel) NEM kerül ide, mert az nem a számlán jön le. Frissítve: 2026-11-30. Számla szerint javítva (Otto, 2026-12-07): Sprite 0,5l 3416,20, Fanta Narancs 0,5l 3425,20, Jack & Coke 0,33l 9678,13. Cappy Ice Fruit Multivitamin (279047): 3468,17 – a számla szerinti pontos ár, megegyezik a 2026-11-30-án javított C oszloppal (289,0). Ár nélkül / régi áron maradt (nincs soruk az árlistán): Cappy Barack, Logisztikai díj, Kinley Gyömbér 0,25l doboz, Cappy Eper.",
   "termek_parositas": [
     {
       "wildom_nev": "Coca-Cola",
@@ -86,10 +86,10 @@
     {
       "wildom_nev": "Coca-Cola 1L",
       "csomagolas": "12db / Zsugor",
-      "cikkszam": 2456204,
-      "cola_nev": "1.0 PET X12 COCA COLA HU",
+      "cikkszam": 2456213,
+      "cola_nev": "1.0 PET X12 COCA-COLA 27 HU",
       "megjelenitett_nev": "Coca-Cola 1,0l",
-      "megjegyzes": null,
+      "megjegyzes": "Új cikkszám a számla szerint (2026-12-07); a régi: 2456204 (1.0 PET X12 COCA COLA HU).",
       "ar_ft": 3997.2
     },
     {
@@ -134,8 +134,8 @@
       "cikkszam": 2462660,
       "cola_nev": "330 PET X12 Jack & Coke",
       "megjelenitett_nev": "Jack & Coke 0,33l",
-      "megjegyzes": "Közvetlen névegyezés. Ár: árlista C oszlop 736,7 Ft/db × 12 (a NETA 10,89 Ft/db 2026-11-30 óta benne van, előtte kimaradt a képletből).",
-      "ar_ft": 8840.4
+      "megjegyzes": "Közvetlen névegyezés. Ár: a számla szerinti ár (Otto, 2026-12-07); előtte árlista C oszlop 736,7 Ft/db × 12 = 8840,4.",
+      "ar_ft": 9678.13
     },
     {
       "wildom_nev": "Naturaqua Mentes 1,5l",
@@ -197,7 +197,7 @@
       "cikkszam": 1847431,
       "cola_nev": "Sprite 0,5l",
       "megjelenitett_nev": "Sprite 0,5l",
-      "ar_ft": 3188.26,
+      "ar_ft": 3416.2,
       "megjegyzes": "Nincs a Wildom rendelési listán (Modul 1), csak a Cola visszaigazolás/számla tartalmazza. Ha a Wildomban is megjelenik, vedd fel ide a wildom_nev-et is."
     },
     {
@@ -206,7 +206,7 @@
       "cikkszam": 2507204,
       "cola_nev": "Fanta Narancs 0,5l",
       "megjelenitett_nev": "Fanta Narancs 0,5l",
-      "ar_ft": 3188.26,
+      "ar_ft": 3425.2,
       "megjegyzes": "Nincs a Wildom rendelési listán (Modul 1), csak a Cola visszaigazolás/számla tartalmazza. Ha a Wildomban is megjelenik, vedd fel ide a wildom_nev-et is."
     },
     {

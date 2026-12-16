@@ -436,9 +436,13 @@ async function generateColaOrder({ wildomArrayBuffer, sablonArrayBuffer, config,
 
   let filled = 0;
   const lastRow = ws.rowCount;
+  const qtyCols = Object.keys(colMap).map(c => parseInt(c, 10));
   for (let r = 6; r <= lastRow; r++) {
     const cikk = ws.getCell(r, 2).value;
     if (cikk == null) continue;
+    // A sablonként feltöltött (múlt heti) rendelés mennyiségeit töröljük, mielőtt az e heti
+    // számokat beírjuk – különben ahol e héten 0 vagy üres a Wildom-érték, a múlt heti szám maradna.
+    for (const col of qtyCols) ws.getCell(r, col).value = null;
     const entry = Object.entries(productMap).find(([, code]) => code === cikk);
     const wildomProduct = entry ? entry[0] : null;
     if (!wildomProduct || !(wildomProduct in wData)) continue;

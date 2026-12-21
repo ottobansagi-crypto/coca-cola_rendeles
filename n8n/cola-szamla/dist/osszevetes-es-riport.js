@@ -100,8 +100,17 @@ function feldolgozTorzs(torzs) {
 
 const ARTUR = 2; // Ft/csomag eltérés alatt kerekítésnek tekintjük
 
+// Régi Cola-cikkszám → mai cikkszám (config: termek_parositas[].regi_cikkszam). Átálláskor a Cola egy ideig
+// még a régi kóddal szállít/számláz (pl. Naturaqua Mentes 0,5: 295006 → 295007), ez ugyanaz a termék.
+function cikkszamKanon(config) {
+  const m = new Map();
+  for (const p of (config && config.termek_parositas) || []) for (const r of [].concat(p.regi_cikkszam || [])) m.set(String(r), String(p.cikkszam));
+  return c => m.get(String(c)) || String(c);
+}
+
 function ellenorizSzamla(szamla, config) {
   const termek = new Map(config.termek_parositas.map(p => [String(p.cikkszam), p]));
+  const kanon = cikkszamKanon(config);
   const uzletek = new Map();
   for (const k of ['uzlet_parositas', 'uj_oszlopok', 'uzlet_egyeb_cola_helyek']) {
     for (const u of config[k] || []) if (u && u.boltkod) uzletek.set(String(u.boltkod), u);
@@ -124,13 +133,14 @@ function ellenorizSzamla(szamla, config) {
       osszeg += b.szamla_osszesen;
     }
     for (const s of b.sorok) {
-      const p = termek.get(s.cikkszam);
+      const c = kanon(s.cikkszam);
+      const p = termek.get(c);
       if (!p) { ismeretlen.set(s.cikkszam, s.megnevezes); continue; }
       if (typeof p.ar_ft !== 'number') { arNelkul.set(s.cikkszam, s.megnevezes); continue; }
       if (Math.abs(s.egysegar - p.ar_ft) > ARTUR) {
-        const e = arEltMap.get(s.cikkszam) || { cikkszam: s.cikkszam, nev: p.megjelenitett_nev || p.cola_nev, config_ar: p.ar_ft, szamla_arak: new Set(), boltok: 0, tobblet_ft: 0 };
+        const e = arEltMap.get(c) || { cikkszam: c, nev: p.megjelenitett_nev || p.cola_nev, config_ar: p.ar_ft, szamla_arak: new Set(), boltok: 0, tobblet_ft: 0 };
         e.szamla_arak.add(s.egysegar); e.boltok++; e.tobblet_ft = kerek(e.tobblet_ft + s.netto - p.ar_ft * s.menny);
-        arEltMap.set(s.cikkszam, e);
+        arEltMap.set(c, e);
       }
     }
     boltok.push({ boltkod: b.boltkod, uzlet: u ? (u.pm_azonosito || u.wildom_nev || u.sablon_felirat) : null, mas_ceg: !!(u && u.mas_ceg), nev: b.nev, szallitolevelek: b.szallitolevelek, netto: b.netto, szamla_osszesen: b.szamla_osszesen, hibak });
@@ -176,7 +186,7 @@ function wildomNevTerkep(config) {
 }
 
 // Bolt számla-tételei cikkszámonként: db (betétdíj db, vagy menny × X-kiszerelés) és egységár (Ft/csomag).
-function szamlaTetelek(bolt) {
+function szamlaTetelek(bolt, kanon = c => c) {
   const t = new Map();
   let aruNetto = 0;
   for (const s of bolt.sorok) {
@@ -184,9 +194,10 @@ function szamlaTetelek(bolt) {
     if (!db) { const x = /X(\d+)/.exec(s.megnevezes); db = x ? s.menny * Number(x[1]) : 0; }
     if (!db) continue; // szolgáltatás (pl. logisztikai díj) – a Wildomba nem kerül be
     aruNetto += s.netto;
-    const e = t.get(s.cikkszam) || { db: 0, arak: new Set(), nev: s.megnevezes };
+    const c = kanon(s.cikkszam);
+    const e = t.get(c) || { db: 0, arak: new Set(), nev: s.megnevezes };
     e.db += db; e.arak.add(s.egysegar);
-    t.set(s.cikkszam, e);
+    t.set(c, e);
   }
   return { tetelek: t, aruNetto: kerek(aruNetto) };
 }
@@ -211,6 +222,7 @@ function wildomUzletBoltkod(nev, config) {
 function osszevetSzamlaBevetelezes(szamla, bevSorok, config) {
   const ell = ellenorizSzamla(szamla, config);
   const cikkNevbol = wildomNevTerkep(config);
+  const kanon = cikkszamKanon(config);
   const bevMap = new Map();
   for (const r of bevSorok) {
     const b = bevMap.get(r.id) || { id: r.id, szl: String(r.szl || '').trim(), bolt: r.bolt, boltkod: wildomUzletBoltkod(r.bolt, config), netto: r.sum_net_price, datum: r.created_at, tetelek: [] };
@@ -232,13 +244,13 @@ function osszevetSzamlaBevetelezes(szamla, bevSorok, config) {
     const kozeli = x => szlNapok.some(d => Math.abs(Date.parse(String(x.datum).slice(0, 10)) - d) <= MAX_NAP * 86400000);
     const jeloltek = bevek.filter(x => !felhasznalt.has(x.id) && x.boltkod === p.b.boltkod && kozeli(x));
     if (!jeloltek.length) continue;
-    const { aruNetto } = szamlaTetelek(p.b);
+    const { aruNetto } = szamlaTetelek(p.b, kanon);
     jeloltek.sort((x, y) => Math.abs(x.netto - aruNetto) - Math.abs(y.netto - aruNetto));
     p.bev = jeloltek[0]; p.mod = 'uzlet'; felhasznalt.add(p.bev.id);
   }
   for (const { b, bev, mod } of parok) {
     const info = ell.boltok.find(x => x.boltkod === b.boltkod);
-    const { tetelek, aruNetto } = szamlaTetelek(b);
+    const { tetelek, aruNetto } = szamlaTetelek(b, kanon);
     const sor = {
       boltkod: b.boltkod, uzlet: info.uzlet, mas_ceg: info.mas_ceg, szallitolevelek: b.szallitolevelek.map(x => x.szam),
       szamla_netto_aru: aruNetto, parositas: mod, bevetelezes_id: bev ? bev.id : null,
@@ -367,16 +379,18 @@ const LOGISZTIKA = '32501595';
 function osszevetVisszaigazolas(szamla, visszaSorok, config) {
   const eredmeny = [];
   const rovidNev = new Map(((config && config.termek_parositas) || []).map(p => [String(p.cikkszam), p.megjelenitett_nev || p.cola_nev]));
+  const kanon = cikkszamKanon(config);
   for (const b of szamla.boltok) {
     const napok = b.szallitolevelek.map(x => Date.parse(x.datum));
     const v = visszaSorok.filter(x => x.boltkod === b.boltkod && napok.some(d => Math.abs(Date.parse(x.datum) - d) <= MAX_NAP * 86400000));
     if (!v.length) { eredmeny.push({ boltkod: b.boltkod, cikkszam: null, tipus: 'nincs_visszaigazolas' }); continue; }
     const sz = new Map();
-    for (const s of b.sorok) if (s.cikkszam !== LOGISZTIKA) sz.set(s.cikkszam, { db: (sz.get(s.cikkszam) || { db: 0 }).db + s.menny, nev: s.megnevezes });
+    for (const s of b.sorok) if (s.cikkszam !== LOGISZTIKA) { const c = kanon(s.cikkszam); sz.set(c, { db: (sz.get(c) || { db: 0 }).db + s.menny, nev: s.megnevezes }); }
     const vi = new Map();
     for (const x of v) if (x.cikkszam !== LOGISZTIKA) {
-      const e = vi.get(x.cikkszam) || { rendelt: 0, visszaigazolt: 0, nev: x.megnevezes };
-      e.rendelt += x.rendelt; e.visszaigazolt += x.visszaigazolt; vi.set(x.cikkszam, e);
+      const c = kanon(x.cikkszam);
+      const e = vi.get(c) || { rendelt: 0, visszaigazolt: 0, nev: x.megnevezes };
+      e.rendelt += x.rendelt; e.visszaigazolt += x.visszaigazolt; vi.set(c, e);
     }
     for (const c of new Set([...sz.keys(), ...vi.keys()])) {
       const s = sz.get(c), x = vi.get(c);

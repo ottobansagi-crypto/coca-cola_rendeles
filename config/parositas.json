@@ -36,7 +36,8 @@
       "cola_nev": "500 PET X24 NATURAQUA STILL 27 HU",
       "megjelenitett_nev": "Naturaqua Mentes 0,5l (x24)",
       "megjegyzes": "Mentes = szénsavmentes (STILL). Új cikkszám a 2026.12.14-i visszaigazolás és a 12.15-i szállítólevelek szerint; a régi: 295006 (500 PET X24 NATURAQUA STILL DRS HU), átmenetileg még előfordulhat.",
-      "ar_ft": 3129.6
+      "ar_ft": 3129.6,
+      "regi_cikkszam": [295006]
     },
     {
       "wildom_nev": "Fuzetea Barack 0,5l",
@@ -595,6 +596,11 @@
       "boltkod": "1605122689",
       "sablon_felirat": "Pizza Me Váci út 31.",
       "megjegyzes": "A központi raktár (nem vásárlói telephely)."
+    },
+    {
+      "boltkod": "1605166629",
+      "sablon_felirat": "Kasier's Pólus",
+      "megjegyzes": "Kaiser's Pólus (2026.11.30-án az első rendelés). A felirat a megrendelő-sablon fejlécével egyezik (elírással)."
     }
   ],
   "_uzlet_egyeb_megjegyzes": "Valodi Cola-rendeleshez kotodo helyek, de NEM reszei a Wildom 'Beszallitoi megrendelesek -> Coca Cola' profil 39 rogzitett telephely-csoportjanak, ezert nincs wildom_nev/sablon_oszlop_index-uk (Modul 1 nem kezeli oket automatikusan). Boltkodjuk van, igy a Modul 2 (Cola_ellenorzes.html) tudja parositani a PM megrendelo excel es a Cola visszaigazolas/szamla kozott. Ha rendszeresen, a heti Wildom-exporton keresztul is rendelnenek, fel kell venni oket a rendes uzlet_parositas / uj_oszlopok listaba is (a Wildom-beli nevukkel)."

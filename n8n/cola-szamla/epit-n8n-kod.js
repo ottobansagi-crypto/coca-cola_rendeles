@@ -36,7 +36,8 @@ if (!sorok.length) throw new Error('Az Excelben nem találhatók visszaigazolás
 return sorok.map(s => ({ json: { kulcs: s.rendeles + '|' + s.cikkszam, ...s, level_targy: targy } }));`;
 
 // n8n: „Cola visszaigazolás – tárolás” workflow → „Összefoglaló levél” node
-const osszefoglalo = '// Forrás: coca-cola_rendeles – Cola számla-ellenőrző (tesztelt kód)\n' + resz("const LOGISZTIKA = '32501595';", '// Számla ↔ visszaigazolás') +
+const osszefoglalo = '// Forrás: coca-cola_rendeles – Cola számla-ellenőrző (tesztelt kód)\n' + resz('// Régi Cola-cikkszám', 'function ellenorizSzamla') +
+  resz("const LOGISZTIKA = '32501595';", '// Számla ↔ visszaigazolás') +
   resz('// ---- Visszaigazolás-összefoglaló e-mail') + `
 const config = $input.first().json;
 const sorok = $('Sorok egységesítése').all().map(i => i.json);

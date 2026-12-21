@@ -403,10 +403,25 @@ async function generateColaOrder({ wildomArrayBuffer, sablonArrayBuffer, config,
   const headerRowArr = [];
   for (let c = 1; c <= maxCol; c++) headerRowArr[c - 1] = ws.getCell(5, c).value;
 
+  // Üzlet → sablon-oszlop a sablon 3. sorában álló boltkód alapján (ha a configban nincs boltkód:
+  // a 5. sori fejléc-felirat alapján). NEM fix oszlop-sorszám szerint, mert a sablonból oszlopok
+  // kikerülhetnek (pl. Óbuda), és akkor minden utána következő üzlet elcsúszna.
+  const normFelirat = s => String(s ?? '').replace(/\s+/g, ' ').trim().toLowerCase();
+  const boltkodOszlop = {}, feliratOszlop = {};
+  for (let c = 1; c <= maxCol; c++) {
+    const bk = ws.getCell(3, c).value;
+    if (bk != null && /^\d{6,}$/.test(String(bk).trim())) boltkodOszlop[String(bk).trim()] = c;
+    const f = normFelirat(headerRowArr[c - 1]);
+    if (f && !(f in feliratOszlop)) feliratOszlop[f] = c;
+  }
+  const vanRendeles = widx => Object.values(wData).some(row => Number(row[widx]) > 0);
   const colMap = {};
-  for (const [sablonIdxStr, wildomName] of Object.entries(colMapByName)) {
-    const sablonIdx = parseInt(sablonIdxStr, 10);
-    if (wildomName in wIdx) colMap[sablonIdx + 1] = wIdx[wildomName];
+  const hianyzoUzletek = [];
+  for (const u of config.uzlet_parositas) {
+    if (!(u.wildom_nev in wIdx)) continue;
+    const col = (u.boltkod && boltkodOszlop[String(u.boltkod)]) || feliratOszlop[normFelirat(u.sablon_felirat)];
+    if (col) colMap[col] = wIdx[u.wildom_nev];
+    else if (vanRendeles(wIdx[u.wildom_nev])) hianyzoUzletek.push({ wildom_nev: u.wildom_nev, pm_azonosito: u.pm_azonosito, boltkod: u.boltkod });
   }
 
   for (const [headerText, wildomName] of Object.entries(newColumns)) {
@@ -437,9 +452,11 @@ async function generateColaOrder({ wildomArrayBuffer, sablonArrayBuffer, config,
   let filled = 0;
   const lastRow = ws.rowCount;
   const qtyCols = Object.keys(colMap).map(c => parseInt(c, 10));
+  const sablonCikkek = new Set();
   for (let r = 6; r <= lastRow; r++) {
     const cikk = ws.getCell(r, 2).value;
     if (cikk == null) continue;
+    sablonCikkek.add(String(cikk).trim());
     // A sablonként feltöltött (múlt heti) rendelés mennyiségeit töröljük, mielőtt az e heti
     // számokat beírjuk – különben ahol e héten 0 vagy üres a Wildom-érték, a múlt heti szám maradna.
     for (const col of qtyCols) ws.getCell(r, col).value = null;
@@ -458,7 +475,16 @@ async function generateColaOrder({ wildomArrayBuffer, sablonArrayBuffer, config,
     }
   }
 
-  return { workbook: wbP, filled, unmapped };
+  // Rendelt termék, amelynek cikkszáma nincs a sablon B oszlopában (pl. régi sablonban még a régi kód áll):
+  // ezt nem tudjuk beírni, jelezni kell.
+  const hianyzoTermekek = [];
+  for (const [wildomProduct, code] of Object.entries(productMap)) {
+    const wrow = wData[wildomProduct];
+    if (!wrow || sablonCikkek.has(String(code))) continue;
+    if (Object.values(colMap).some(widx => Number(wrow[widx]) > 0)) hianyzoTermekek.push({ wildom_nev: wildomProduct, cikkszam: code });
+  }
+
+  return { workbook: wbP, filled, unmapped, hianyzo_uzletek: hianyzoUzletek, hianyzo_termekek: hianyzoTermekek };
 }
 
 async function generalas() {
@@ -473,7 +499,7 @@ async function generalas() {
       wildomFile.arrayBuffer(),
       sablonFile.arrayBuffer(),
     ]);
-    const { workbook, filled, unmapped } = await generateColaOrder({
+    const { workbook, filled, unmapped, hianyzo_uzletek, hianyzo_termekek } = await generateColaOrder({
       wildomArrayBuffer, sablonArrayBuffer, config: CONFIG, newSheetName,
     });
     const buf = await workbook.xlsx.writeBuffer();
@@ -489,6 +515,12 @@ async function generalas() {
       html += `<div class="alert warn">⚠ Ismeretlen, még nem párosított Wildom-oszlop(ok), ezeket NEM töltöttük ki: ${unmapped.join(', ')}. Vedd fel a config/parositas.json-ba (uj_oszlopok vagy uzlet_parositas).</div>`;
     } else {
       html += `<div class="alert ok">✓ Minden Wildom-oszlop párosítva (a szándékosan kihagyottak kivételével).</div>`;
+    }
+    if (hianyzo_uzletek.length) {
+      html += `<div class="alert warn">⚠ Ezeknek az üzleteknek van rendelése, de nincs oszlopuk a sablonban (boltkód / felirat alapján), a mennyiségüket NEM írtuk be: ${hianyzo_uzletek.map(u => u.wildom_nev + (u.pm_azonosito ? ' (' + u.pm_azonosito + ')' : '')).join(', ')}. Vedd fel az oszlopot a sablonba (3. sorban a boltkóddal), vagy írd be kézzel.</div>`;
+    }
+    if (hianyzo_termekek.length) {
+      html += `<div class="alert warn">⚠ Ezeknek a rendelt termékeknek a cikkszáma nincs a sablon B oszlopában, a mennyiségüket NEM írtuk be: ${hianyzo_termekek.map(t => t.wildom_nev + ' (' + t.cikkszam + ')').join(', ')}. Valószínűleg régi sablon (régi cikkszám) – javítsd a cikkszámot a sablonban, és generáld újra.</div>`;
     }
     html += `<a class="btn" href="${url}" download="${outName}" style="display:inline-block;text-decoration:none">⬇ Letöltés: ${outName}</a>`;
     document.getElementById('rendeles-result').innerHTML = html;

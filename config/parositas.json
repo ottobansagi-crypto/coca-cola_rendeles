@@ -96,20 +96,22 @@
     {
       "wildom_nev": "Coca-Cola Zero 1L",
       "csomagolas": "12db / Zsugor",
-      "cikkszam": 401274,
-      "cola_nev": "1.0 PET X12 COKE ZERO HU",
+      "cikkszam": 401282,
+      "cola_nev": "1.0 PET X12 COCA-COLA ZERO 27 HU",
       "megjelenitett_nev": "Coca-Cola Zero 1,0l",
-      "megjegyzes": null,
-      "ar_ft": 3979.2
+      "megjegyzes": "Új cikkszám a 2026.12.22-i szállítólevelek szerint; a régi: 401274 (1.0 PET X12 COKE ZERO HU), átmenetileg még előfordulhat.",
+      "ar_ft": 3979.2,
+      "regi_cikkszam": [401274]
     },
     {
       "wildom_nev": "Coca-Cola 0,5L",
       "csomagolas": "24db / Karton",
-      "cikkszam": 256553,
-      "cola_nev": "500 PET X24 COCA COLA",
+      "cikkszam": 256561,
+      "cola_nev": "500 PET X24 COCA-COLA 27 HU",
       "megjelenitett_nev": "Coca-Cola 0,5l (x24)",
-      "megjegyzes": null,
-      "ar_ft": 6849.6
+      "megjegyzes": "Új cikkszám a 2026.12.22-i szállítólevelek szerint; a régi: 256553 (500 PET X24 COKE DRS HU), átmenetileg még előfordulhat.",
+      "ar_ft": 6849.6,
+      "regi_cikkszam": [256553]
     },
     {
       "wildom_nev": "Coca-Cola Zero 0,5L ",
@@ -123,11 +125,12 @@
     {
       "wildom_nev": "Coca-Cola Koffeinmentes Zero 0,33l",
       "csomagolas": "24db / Zsugor",
-      "cikkszam": 1180102,
-      "cola_nev": "330 CAN X24 COKE ZERO CAFF FREE HU",
+      "cikkszam": 1180105,
+      "cola_nev": "330 CAN X24 COKE ZERO CAFF-FREE 27 HU",
       "megjelenitett_nev": "Coca-Cola Zero Caff.Free 0,33l can",
-      "megjegyzes": null,
-      "ar_ft": 5097.6
+      "megjegyzes": "Új cikkszám a 2026.12.22-i szállítólevelek szerint; a régi: 1180102 (330 CAN X24 COKE ZERO CAFF FREE HU), átmenetileg még előfordulhat.",
+      "ar_ft": 5097.6,
+      "regi_cikkszam": [1180102]
     },
     {
       "wildom_nev": "Jack&Coke",

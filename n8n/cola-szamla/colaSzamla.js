@@ -551,6 +551,34 @@ function osszevetRendelesVisszaigazolas(rendeles, visszaSorok, config) {
   return { rendelt_uzletek_szama: rendelt.length, hianyzik: hianyzik.sort(rendez), nem_rendelt: nem_rendelt.sort(rendez), osszeg_forras: rendeles.osszeg_forras, figyelmeztetesek: rendeles.figyelmeztetesek || [] };
 }
 
+// A tárolt rendelések („Cola rendelés” adattábla sorai: rendeles_nev, level_datum, boltkod, uzlet_nev, osszeg, rendelt, osszeg_forras)
+// közül a visszaigazoláshoz tartozó: név szerint (a Cola válaszának tárgyából); ha nincs, a visszaigazolás előtti
+// legutolsó, de legfeljebb RENDELES_MAX_NAP nappal korábbi (régi rendeléssel összevetve hamis riasztás lenne). Nincs → null.
+const RENDELES_MAX_NAP = 7;
+function rendelesKivalasztasa(taroltSorok, rendelesNev, visszaDatum) {
+  const sorok = (taroltSorok || []).filter(r => r && r.rendeles_nev && r.boltkod);
+  let nev = rendelesNev && sorok.some(r => r.rendeles_nev === rendelesNev) ? rendelesNev : null;
+  if (!nev) {
+    const hatar = Date.parse(visszaDatum) || Date.now();
+    const elotte = new Map();
+    for (const r of sorok) {
+      const d = Date.parse(r.level_datum);
+      if (!(d <= hatar) || hatar - d > RENDELES_MAX_NAP * 86400000) continue;
+      if (!elotte.has(r.rendeles_nev) || d > elotte.get(r.rendeles_nev)) elotte.set(r.rendeles_nev, d);
+    }
+    nev = [...elotte.entries()].sort((a, b) => b[1] - a[1]).map(x => x[0])[0] || null;
+  }
+  if (!nev) return null;
+  const sajat = sorok.filter(r => r.rendeles_nev === nev);
+  const igaz = v => v === true || v === 'true' || v === 1;
+  return {
+    rendeles_nev: nev,
+    uzletek: sajat.map(r => ({ boltkod: String(r.boltkod), nev: r.uzlet_nev, osszeg: Number(r.osszeg) || 0, rendelt: igaz(r.rendelt) })),
+    osszeg_forras: sajat[0].osszeg_forras || 'config_ar',
+    figyelmeztetesek: [...new Set(sajat.map(r => r.figyelmeztetes).filter(Boolean))],
+  };
+}
+
 const ftEgesz = x => Math.round(x).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' Ft';
 const RENDELES_NINCS = 'A rendelés nem található, az üzlet-összevetés kimaradt.';
 
@@ -592,4 +620,4 @@ function keszitVisszaigazolasLevel(o, levelSzoveg, uzletOssz) {
   return { targy, html };
 }
 
-if (typeof module !== 'undefined') module.exports = { parseColaSzamla, ellenorizSzamla, osszevetBevetelezes, osszevetSzamlaBevetelezes, keszitRiport, parseVisszaigazolas, osszevetVisszaigazolas, osszesitVisszaigazolas, keszitVisszaigazolasLevel, rendelesNevTargybol, parseRendeles, osszevetRendelesVisszaigazolas, uzletCimke };
+if (typeof module !== 'undefined') module.exports = { parseColaSzamla, ellenorizSzamla, osszevetBevetelezes, osszevetSzamlaBevetelezes, keszitRiport, parseVisszaigazolas, osszevetVisszaigazolas, osszesitVisszaigazolas, keszitVisszaigazolasLevel, rendelesNevTargybol, parseRendeles, osszevetRendelesVisszaigazolas, rendelesKivalasztasa, uzletCimke };

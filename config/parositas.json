@@ -14,11 +14,12 @@
     {
       "wildom_nev": "Coca-Cola Zero",
       "csomagolas": "24db / Karton",
-      "cikkszam": 609280,
-      "cola_nev": "330 CAN X24 COKE ZERO SLEEK HU",
+      "cikkszam": 225064,
+      "cola_nev": "330 CAN X24 COCA-COLA ZERO 27 HU",
       "megjelenitett_nev": "Coca-Cola Zero 0,33l can",
-      "megjegyzes": "Feltételezés: jelöletlen méret = 0,33l dobozos",
-      "ar_ft": 5097.6
+      "megjegyzes": "Feltételezés: jelöletlen méret = 0,33l dobozos. Új cikkszám a 2026.12.22-i PM18 szállítólevél szerint; a régi: 609280 (330 CAN X24 COKE ZERO SLEEK HU), átmenetileg még előfordulhat.",
+      "ar_ft": 5097.6,
+      "regi_cikkszam": [609280]
     },
     {
       "wildom_nev": "Naturaqua Savas 0,5l",
